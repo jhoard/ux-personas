@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ux-personas arena state (harness only)</title>
+<style>body{font-family:ui-monospace,monospace;margin:24px;font-size:13px} pre{white-space:pre-wrap}</style>
+</head>
+<body>
+<p>Harness page. Never give this URL to a persona agent.</p>
+<pre id="state"></pre>
+<script>
+  // _state.html?run=<id>          print the recorded state for that run
+  // _state.html?run=<id>&reset=1  clear it first (do this before every arm)
+  var p = new URLSearchParams(location.search);
+  var run = p.get('run') || 'default';
+  var key = 'uxp-arena:' + run;
+  if (p.get('reset') === '1') localStorage.removeItem(key);
+  var raw = localStorage.getItem(key);
+  document.getElementById('state').textContent =
+    raw ? JSON.stringify(JSON.parse(raw), null, 2) : JSON.stringify({ run: run, empty: true }, null, 2);
+</script>
+</body>
+</html>

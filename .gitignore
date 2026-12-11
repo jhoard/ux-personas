@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+
+# Never commit engagement data from a run made inside this folder
+personas/
+ux-tests/

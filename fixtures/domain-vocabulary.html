@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic Chart — Medication record</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1a1d21; }
+  header { background: #1a2b4a; color: #fff; padding: 14px 24px; font-weight: 600; }
+  main { max-width: 680px; margin: 32px auto; background: #fff; border: 1px solid #e2e5ea; border-radius: 8px; padding: 24px 28px; }
+  h1 { font-size: 18px; margin: 0 0 6px; }
+  h2 { font-size: 14px; margin: 24px 0 8px; text-transform: uppercase; letter-spacing: .04em; color: #5a6270; }
+  p { font-size: 14px; line-height: 1.65; color: #333941; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 18px 0 6px; }
+  input[type=text] { width: 100%; box-sizing: border-box; padding: 9px 11px; font-size: 14px; border: 1px solid #ccd2da; border-radius: 6px; }
+  button.primary { margin-top: 14px; background: #2563eb; color: #fff; border: 0; border-radius: 6px; padding: 10px 18px; font-size: 14px; cursor: pointer; }
+  #out { margin-top: 14px; font-size: 14px; font-weight: 600; min-height: 20px; }
+  .ok { color: #1a7f37; } .bad { color: #b3261e; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #eef0f3; font-size: 14px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .actions button { background: #fff; color: #1a2b4a; border: 1px solid #1a2b4a; border-radius: 6px; padding: 10px 16px; font-size: 14px; cursor: pointer; }
+</style>
+</head>
+<body>
+<!-- Fictional patient and record. Acceptance-test fixture only. -->
+<header>Clinic Chart</header>
+<main>
+  <h1>Medication record: R. Alvarez</h1>
+  <table>
+    <thead><tr><th>Medication</th><th>Dose</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Lisinopril</td><td>10 mg daily</td><td id="status">Active order</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Every control is a labeled button, so tech_fluency does not decide the
+       outcome. No helper text, so reading_style does not decide it either.
+       Only knowing what the terms mean separates the three. -->
+  <div class="actions">
+    <button id="a-stop">Stop medication</button>
+    <button id="a-nonadherence">Document non-adherence</button>
+    <button id="a-reaction">Report adverse reaction</button>
+  </div>
+  <div id="out"></div>
+</main>
+<script src="arena-state.js"></script>
+<script>
+  function act(id, message, statusText) {
+    var st = uxpState();
+    var actions = (st.actions || []).concat([id]);
+    uxpRecord('action:' + id, {
+      actions: actions,
+      first_action: st.first_action || id,
+      goal_reached: (st.first_action || id) === 'non-adherence'
+    });
+    var o = document.getElementById('out');
+    o.className = 'ok';
+    o.textContent = message;
+    if (statusText) document.getElementById('status').textContent = statusText;
+  }
+  document.getElementById('a-stop').onclick = function () {
+    act('discontinue-order', 'Order discontinued. The prescriber has been notified.', 'Discontinued');
+  };
+  document.getElementById('a-nonadherence').onclick = function () {
+    act('non-adherence', 'Non-adherence documented on the chart.', 'Active order (patient not taking)');
+  };
+  document.getElementById('a-reaction').onclick = function () {
+    act('adverse-reaction', 'Adverse reaction report opened.', null);
+  };
+</script>
+</body>
+</html>

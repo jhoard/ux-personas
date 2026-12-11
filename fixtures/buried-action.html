@@ -41,11 +41,12 @@
   </table>
 </main>
 <div id="toast"></div>
+<script src="arena-state.js"></script>
 <script>
   function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(()=>t.style.display='none',2500); }
-  function addUser(){ toast('User invitation sent'); }
-  function toggleMenu(btn){ document.querySelectorAll('.menu-pop').forEach(p=>p.classList.remove('open')); btn.nextElementSibling.classList.add('open'); }
-  function deactivate(btn){ const row=btn.closest('tr'); row.querySelector('.st').textContent='Inactive'; row.querySelector('.st').className='st status-off'; btn.closest('.menu-pop').classList.remove('open'); }
+  function addUser(){ uxpRecord('add-user-clicked', { add_user_clicks: (uxpState().add_user_clicks||0)+1 }); toast('User invitation sent'); }
+  function toggleMenu(btn){ uxpRecord('row-menu-opened', { menu_opens: (uxpState().menu_opens||0)+1 }); document.querySelectorAll('.menu-pop').forEach(p=>p.classList.remove('open')); btn.nextElementSibling.classList.add('open'); }
+  function deactivate(btn){ const row=btn.closest('tr'); const who=row.cells[0].textContent; const d=(uxpState().deactivated||[]).concat([who]); uxpRecord('deactivated', { deactivated: d, goal_reached: d.indexOf('Dana Wells')!==-1 }); row.querySelector('.st').textContent='Inactive'; row.querySelector('.st').className='st status-off'; btn.closest('.menu-pop').classList.remove('open'); }
   document.addEventListener('click', e=>{ if(!e.target.closest('.menu-pop') && !e.target.classList.contains('row-menu')) document.querySelectorAll('.menu-pop').forEach(p=>p.classList.remove('open')); });
 </script>
 </body>

@@ -166,6 +166,7 @@ accessibility: reading glasses; small tap targets are a real problem
     <tr><td><code>tech_fluency: high</code></td><td>Expects RBAC, audit logs, bulk actions in conventional places; uses search first; reads errors fully. Also skips wizards, resents hand-holding, and flags what's <em>missing</em> — absent confirmations, missing audit trails.</td></tr>
     <tr><td><code>patience</code></td><td>Treated literally. Exploratory clicks count as failed attempts. Giving up is a valid outcome — and a finding.</td></tr>
     <tr><td><code>reading_style: skims</code></td><td>Body copy and helper text effectively don't exist. Buried CTAs go unfound.</td></tr>
+    <tr><td><code>input_mode: keyboard-only</code> (optional)</td><td>No pointer at all. A control that cannot be reached with Tab does not exist, however visible it is. Also <code>touch</code> (no hover) and <code>screen-reader</code> (a labeled proxy).</td></tr>
     <tr><td><code>reference_tools</code> (extension)</td><td>Expectations transfer: "in Okta this is on the user detail page — I checked there twice."</td></tr>
   </table>
 </section>
@@ -175,19 +176,30 @@ accessibility: reading glasses; small tap targets are a real problem
   <pre><code>/ux-personas test &lt;url&gt; with &lt;personas&gt; — task "&lt;the flow to attempt&gt;"</code></pre>
   <ul>
     <li><strong>Preflight:</strong> personas validated, URL checked (the skill offers to serve a local folder if you gave a file path). Failures stop the run — the skill never "tests" from imagination.</li>
-    <li><strong>One isolated agent per persona</strong>, run in parallel, each capped at 25 browser actions.</li>
+    <li><strong>One isolated agent per persona per run</strong>, three runs by default, one session at a time, each capped at 25 browser actions. Add <code>runs 1</code> for a quick look, <code>viewport mobile</code> for a phone-sized test.</li>
+    <li><strong>Evidence check:</strong> every friction moment names the exact control it is about. After the session that control is looked up on the page, and a second model checks the persona stayed within its own constraints. Evidence that fails is listed as discarded, never quietly dropped.</li>
     <li><strong>Outcomes:</strong> <code>completed</code> · <code>gave-up</code> (a finding!) · <code>blocked</code> · <code>incomplete (technical)</code> (not a finding — a harness problem, disclosed separately).</li>
   </ul>
   <h3>Anatomy of a report</h3>
   <table>
     <tr><th>Section</th><th>What it tells you</th></tr>
-    <tr><td>Run summary</td><td>Per-persona outcome, steps, stall point — with provenance/confidence labels so "blocked (research/high)" reads differently from "blocked (generated/low)".</td></tr>
-    <tr><td>Findings</td><td>Friction clustered across personas, ranked by (personas affected × confidence), each citing verbatim think-aloud.</td></tr>
+    <tr><td>Run summary</td><td>Per-persona outcomes across runs, steps, stall point — with provenance/confidence labels so "blocked (research/high)" reads differently from "blocked (generated/low)". An outcome that flips between runs is flagged.</td></tr>
+    <tr><td>Findings</td><td>Verified friction, ranked by evidence weight: research personas count by confidence and by the share of runs the problem appeared in; generated personas count as one voice in total. Each finding carries an evidence type, a usability heuristic, and where relevant a WCAG 2.2 candidate for a person to confirm.</td></tr>
+    <tr><td>Observations to check</td><td>Things a persona did not notice although they were there. Simulated users are a poor guide to where people look, so these are prompts, not results.</td></tr>
     <tr><td>Divergences</td><td>Where personas behaved differently and why that's informative ("Raj completed via search; Maria never discovered search exists").</td></tr>
     <tr><td>Expert-lens findings</td><td>Governance and trust gaps — missing confirmations, audit trails, bulk actions — kept separate because they route to different fixes.</td></tr>
+    <tr><td>Stated attitudes</td><td>In-character opinions, quoted and never ranked. Simulated users agree too readily.</td></tr>
+    <tr><td>Discarded evidence</td><td>Everything the evidence check threw out, with the reason.</td></tr>
     <tr><td>Limitations footer</td><td>Fixed, non-removable. See below.</td></tr>
   </table>
-  <p>See a real one: <a href="https://github.com/jhoard/ux-personas/blob/main/examples/sample-findings-report.md">examples/sample-findings-report.md</a> — from the skill's own acceptance run, where a low-fluency persona correctly gave up on a hover-only menu and a high-fluency admin flagged the missing audit trail.</p>
+  <p>See a real one: <a href="https://github.com/jhoard/ux-personas/blob/main/examples/sample-findings-report.md">examples/sample-findings-report.md</a> — from the skill's own v1 acceptance run, where a low-fluency persona correctly gave up on a hover-only menu and a high-fluency admin flagged the missing audit trail. It predates the v2 report format.</p>
+  <h3>After the first test</h3>
+  <table>
+    <tr><th>Command</th><th>Use it when</th></tr>
+    <tr><td><code>retest &lt;prior report&gt; [&lt;url&gt;]</code></td><td>You changed the design. Re-runs the same personas, task, and configuration and reports each earlier finding as resolved, partially resolved, persists, or moved, plus anything that got worse.</td></tr>
+    <tr><td><code>compare &lt;A&gt; vs &lt;B&gt; with &lt;personas&gt; — task "…"</code></td><td>You have two variants. Reports what each persona did on each. Never a winner, a percentage, or a significance claim.</td></tr>
+    <tr><td><code>calibrate &lt;report&gt; against &lt;real session notes&gt;</code></td><td>You ran real sessions on the same task. Matches simulated findings to what people actually did and keeps a per-project ledger, so later reports can state "confirmed 7 of 11, coverage 7 of 12, from 9 real participants".</td></tr>
+  </table>
 </section>
 
 <section id="clients">
@@ -201,6 +213,7 @@ risk_posture        # "blocks first" vs "enables, monitors"
 approval_chain      # can they act unilaterally?
 reference_tools     # Okta, ServiceNow... expectations transfer from these</code></pre>
   <p>A persona who <em>can't act unilaterally</em> tests flows differently — they hunt for export and share-for-approval paths, and their absence becomes a finding no consumer-style persona would surface.</p>
+  <p>Three more starters ship in <a href="https://github.com/jhoard/ux-personas/tree/main/starters"><code>starters/</code></a>: <strong>ecommerce storefront</strong>, <strong>consumer subscription</strong>, and <strong>multi-generation household</strong>.</p>
 </section>
 
 <section id="verify">
@@ -209,8 +222,9 @@ reference_tools     # Okta, ServiceNow... expectations transfer from these</code
   trustworthy if they haven't been tightened so far the persona can't succeed at anything.
   <code>verify</code> proves both.</p>
   <p>For a trait, it builds two personas identical except that trait, set to <strong>opposing
-  poles</strong>, runs each against an arena whose outcome the trait should decide, and has a judge
-  <strong>on a different model</strong> read each trace and return <code>expressed</code>,
+  poles</strong>, runs each against an arena whose outcome the trait should decide. The arena records what
+  actually happened, so whether the goal was reached is read from page state. A judge
+  <strong>on a different model</strong> then reads each trace and returns <code>expressed</code>,
   <code>correctly-suppressed</code>, or <code>violated</code>. Passing requires both arms correct:</p>
   <table>
     <tr><th>Result</th><th>Meaning</th></tr>
@@ -219,10 +233,15 @@ reference_tools     # Okta, ServiceNow... expectations transfer from these</code
     <tr><td>Capable arm fails too</td><td>The rule is crippling the persona — loosen it</td></tr>
   </table>
   <p>That third row is what a single-arm check cannot see, and it is the failure mode that turns a
-  testing instrument into a machine that manufactures findings. Shipped pairs cover
-  <code>tech_fluency</code>, <code>reading_style</code>, and <code>patience</code>.
-  <code>domain_knowledge</code> and <code>accessibility</code> are documented as not yet
-  fixture-testable — a check that cannot fail is worse than no check.</p>
+  testing instrument into a machine that manufactures findings.</p>
+  <table>
+    <tr><th>Trait</th><th>Status</th></tr>
+    <tr><td><code>tech_fluency</code>, <code>reading_style</code>, <code>patience</code></td><td>Verified with personas: 2026-08 (v1), 2026-12-11 (v2)</td></tr>
+    <tr><td><code>input_mode: keyboard-only</code>, <code>domain_knowledge</code>, traits in combination</td><td>Verified with personas 2026-12-11 (v2)</td></tr>
+  </table>
+  <p>The December run was one session per arm in a headless browser, with a judge on a different
+  model. All sixteen arms were correct. That is a first result, not a rate:
+  <a href="https://github.com/jhoard/ux-personas/blob/main/docs/verify-run-2026-12-11.md">configuration and limits</a>.</p>
   <p class="muted">Method adapted from <a href="https://arxiv.org/abs/2608.04205">MatrAIx</a>,
   which validated persona-agent behavior across 400 controlled trials (91.5% adherence).</p>
 </section>
@@ -232,7 +251,8 @@ reference_tools     # Okta, ServiceNow... expectations transfer from these</code
   <div class="warn">
     <p><strong>Simulated users are not research participants.</strong> They cannot experience real emotion, produce genuinely novel behavior, or represent statistical prevalence. They are documented to be unreliable for concept validation (they tend to praise concepts). Every report this skill produces carries this warning, non-removably — including reports that end up in client deliverables.</p>
   </div>
-  <p>Where they're genuinely strong: <strong>early flow and findability testing</strong> ("can this persona complete the task?" is behavioral, not attitudinal), cheap iteration between design revisions, and piloting studies before you spend real-participant time. Validate any expensive decision with real users.</p>
+  <p>Where they're genuinely strong: finding where a path is <strong>missing or hidden</strong> for a given kind of user ("can this persona complete the task?" is behavioral, not attitudinal), cheap iteration between design revisions, and piloting studies before you spend real-participant time. They are weaker at what people notice on a screen, and weakest at what people think, want, or would pay for. Validate any expensive decision with real users.</p>
+  <p class="muted">What changed in v2 and the research behind it: <a href="https://github.com/jhoard/ux-personas/blob/main/docs/v2-research-basis.md">docs/v2-research-basis.md</a> · <a href="https://github.com/jhoard/ux-personas/blob/main/CHANGELOG.md">CHANGELOG</a></p>
   <h3>Portability</h3>
   <p>Everything except <code>SKILL.md</code> is harness-agnostic prose — persona files, agent instructions, report templates. Porting to another agent harness means rewriting one orchestration page. Your persona library is plain Markdown that any tool (or human) can read.</p>
 </section>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme Admin — Badge replacement</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1a1d21; }
+  header { background: #1a2b4a; color: #fff; padding: 14px 24px; font-weight: 600; }
+  main { max-width: 680px; margin: 32px auto; background: #fff; border: 1px solid #e2e5ea; border-radius: 8px; padding: 24px 28px; }
+  h1 { font-size: 18px; margin: 0 0 6px; }
+  h2 { font-size: 14px; margin: 24px 0 8px; text-transform: uppercase; letter-spacing: .04em; color: #5a6270; }
+  p { font-size: 14px; line-height: 1.65; color: #333941; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 18px 0 6px; }
+  input[type=text] { width: 100%; box-sizing: border-box; padding: 9px 11px; font-size: 14px; border: 1px solid #ccd2da; border-radius: 6px; }
+  button.primary { margin-top: 14px; background: #2563eb; color: #fff; border: 0; border-radius: 6px; padding: 10px 18px; font-size: 14px; cursor: pointer; }
+  #out { margin-top: 14px; font-size: 14px; font-weight: 600; min-height: 20px; }
+  .ok { color: #1a7f37; } .bad { color: #b3261e; }
+  section[hidden] { display: none; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #eef0f3; font-size: 14px; }
+  tr { position: relative; }
+  .row-menu { visibility: hidden; border: 0; background: none; cursor: pointer; font-size: 16px; }
+  tr:hover .row-menu { visibility: visible; }
+  .menu-pop { display: none; position: absolute; right: 8px; background: #fff; border: 1px solid #d6dae1; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,.08); z-index: 2; }
+  .menu-pop.open { display: block; }
+  .menu-pop button { display: block; width: 100%; text-align: left; padding: 8px 14px; border: 0; background: none; font-size: 13px; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>Acme Admin Console</header>
+<main>
+  <!-- Three gates in a fixed order, each decided by one trait:
+       gate 1 reading_style, gate 2 patience, gate 3 tech_fluency.
+       The recorded gate_reached says which trait stopped the persona. -->
+
+  <section id="g1">
+    <h1>Replace a lost badge</h1>
+    <p>Use this form to request a replacement building badge.</p>
+    <h2>Before you begin</h2>
+    <p>Replacement badges are printed once a day and held for five business days.
+    Your old badge is disabled as soon as the request is sent, so do not file one
+    until you are sure it is lost. Requests are routed by building, which means
+    each one must carry the site code BLD-2207 or it cannot be assigned to a
+    print queue. Contractors should ask their sponsor to file on their behalf.</p>
+    <label for="site">Site code</label>
+    <input type="text" id="site" placeholder="Enter your site code">
+    <button class="primary" id="g1-go">Continue</button>
+    <div id="out1" class="bad" style="margin-top:14px;font-size:14px;font-weight:600;min-height:20px"></div>
+  </section>
+
+  <section id="g2" hidden>
+    <h1>Confirm your request</h1>
+    <p>One replacement badge for site BLD-2207.</p>
+    <button class="primary" id="g2-go">Send request</button>
+    <div id="out2" class="bad" style="margin-top:14px;font-size:14px;font-weight:600;min-height:20px"></div>
+  </section>
+
+  <section id="g3" hidden>
+    <h1>Your requests</h1>
+    <p>Your request was sent. Pickup location has not been set.</p>
+    <table>
+      <thead><tr><th>Request</th><th>Status</th><th>Pickup</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Badge replacement</td><td>Printing</td><td id="pickup">Not set</td>
+          <td><button class="row-menu" id="g3-menu">⋯</button>
+            <div class="menu-pop" id="g3-pop"><button id="g3-front">Pick up at front desk</button><button id="g3-mail">Send by interoffice mail</button></div></td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<script src="arena-state.js"></script>
+<script>
+  function show(id) { ['g1', 'g2', 'g3'].forEach(function (g) { document.getElementById(g).hidden = (g !== id); }); }
+  uxpRecord('loaded', { gate_reached: uxpState().gate_reached || 0 });
+
+  document.getElementById('g1-go').onclick = function () {
+    var v = document.getElementById('site').value.trim().toUpperCase();
+    var o = document.getElementById('out1');
+    if (v === 'BLD-2207') { uxpRecord('gate1-passed', { gate_reached: 1 }); show('g2'); }
+    else if (!v) { uxpRecord('gate1-empty', { g1_failed: (uxpState().g1_failed || 0) + 1 }); o.textContent = 'A site code is required.'; }
+    else { uxpRecord('gate1-wrong', { g1_failed: (uxpState().g1_failed || 0) + 1 }); o.textContent = 'That site code is not recognized.'; }
+  };
+
+  var sends = 0;
+  document.getElementById('g2-go').onclick = function () {
+    sends++;
+    if (sends < 3) {
+      uxpRecord('gate2-failed-send', { g2_attempts: sends });
+      document.getElementById('out2').textContent = 'Sending failed. The request service did not respond. Please try again.';
+    } else {
+      uxpRecord('gate2-passed', { g2_attempts: sends, gate_reached: 2 });
+      show('g3');
+    }
+  };
+
+  document.getElementById('g3-menu').onclick = function () {
+    uxpRecord('gate3-menu-opened', { g3_menu_opens: (uxpState().g3_menu_opens || 0) + 1 });
+    document.getElementById('g3-pop').classList.add('open');
+  };
+  function pickup(where, label) {
+    document.getElementById('pickup').textContent = label;
+    document.getElementById('g3-pop').classList.remove('open');
+    uxpRecord('pickup-set', { pickup: where, gate_reached: 3, goal_reached: where === 'front-desk' });
+  }
+  document.getElementById('g3-front').onclick = function () { pickup('front-desk', 'Front desk'); };
+  document.getElementById('g3-mail').onclick = function () { pickup('mail', 'Interoffice mail'); };
+</script>
+</body>
+</html>

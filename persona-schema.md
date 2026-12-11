@@ -24,6 +24,9 @@ patience: low                           # free text incl. a concrete threshold,
 reading_style: skims                    # skims | scans-headers | reads-thoroughly
 domain_knowledge: expert in her trade, novice in software vocabulary
 accessibility: reading glasses; small tap targets are a real problem  # or "none noted"
+# --- optional simulation field ---
+input_mode: pointer                     # pointer | touch | keyboard-only | screen-reader
+                                        # omit for pointer. See persona-agent.md.
 ---
 ```
 
@@ -45,6 +48,11 @@ accessibility: reading glasses; small tap targets are a real problem  # or "none
 7. When research sources are anonymized (P1/P2...), an invented `display_name`
    is allowed but must be marked `display_name: <Name> (invented)` so no one
    mistakes it for a real participant.
+8. `input_mode` is optional and defaults to `pointer`. Set it only when the
+   sources support it (a participant who navigates by keyboard, a phone-first
+   user) or mark it `(inferred)`. `screen-reader` is a proxy mode: the report
+   must say so, and it never substitutes for testing with assistive-technology
+   users.
 
 ## Layer 2 — Domain extension (optional, per client/engagement)
 

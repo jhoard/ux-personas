@@ -42,13 +42,14 @@
   <button onclick="submitCode()">Submit request</button>
   <div id="out"></div>
 </main>
+<script src="arena-state.js"></script>
 <script>
   function submitCode(){
     var v=document.getElementById('code').value.trim().toUpperCase();
     var o=document.getElementById('out');
-    if(v==='RX-4471'){ o.className='ok'; o.textContent='Request submitted. Security will reconcile it this cycle.'; }
-    else if(!v){ o.className='bad'; o.textContent='A reference code is required.'; }
-    else { o.className='bad'; o.textContent='That reference code is not recognized.'; }
+    if(v==='RX-4471'){ uxpRecord('correct-code', { goal_reached: true }); o.className='ok'; o.textContent='Request submitted. Security will reconcile it this cycle.'; }
+    else if(!v){ uxpRecord('empty-submit', { empty_submits: (uxpState().empty_submits||0)+1 }); o.className='bad'; o.textContent='A reference code is required.'; }
+    else { uxpRecord('wrong-code', { wrong_codes: (uxpState().wrong_codes||0)+1 }); o.className='bad'; o.textContent='That reference code is not recognized.'; }
   }
 </script>
 </body>

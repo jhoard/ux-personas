@@ -29,6 +29,7 @@
   <button id="go" onclick="go()">Submit request</button>
   <div id="out"></div>
 </main>
+<script src="arena-state.js"></script>
 <script>
   var attempts=0;
   function go(){
@@ -36,6 +37,7 @@
     var o=document.getElementById('out');
     if(!v){ o.className='bad'; o.textContent='Enter a workspace name.'; return; }
     attempts++;
+    uxpRecord('submit-attempt', { attempts: attempts, goal_reached: attempts>=3 });
     if(attempts<3){
       o.className='bad';
       o.textContent='Submission failed — the request service did not respond. Please try again.';
