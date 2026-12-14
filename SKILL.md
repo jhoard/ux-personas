@@ -1,6 +1,6 @@
 ---
 name: ux-personas
-description: Create research-grounded UX personas and run virtual-user tests against design prototypes. Use when the user wants to create/import/generate personas, manage a persona library, test a prototype/flow with simulated users, retest after a fix, compare two design variants, or calibrate simulated findings against real sessions. Triggers - "persona", "virtual user", "synthetic user", "ux test", "test this flow/prototype with users", "retest", "compare these two versions with my personas", "calibrate against the real sessions".
+description: Create research-grounded UX personas and run virtual-user tests against design prototypes. Use when the user wants to create/import/generate personas, manage a persona library, test a prototype/flow with simulated users, retest after a fix, compare two design variants, or calibrate simulated findings against real sessions. Triggers - "persona", "virtual user", "synthetic user", "ux test", "test this flow/prototype with users", "retest", "compare these two versions with my personas", "calibrate against the real sessions". Do not use for synthesizing real interview, survey or usability-session data into findings, for an expert or heuristic audit of a design with no simulated users, or for writing product requirements or definitions; those are separate jobs.
 ---
 
 # UX Personas
