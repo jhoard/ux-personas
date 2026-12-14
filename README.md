@@ -68,6 +68,19 @@ limits are in [`docs/verify-run-2026-12-11.md`](docs/verify-run-2026-12-11.md).
 `scripts/check-arenas.py` separately confirms the fixtures themselves behave as
 designed.
 
+## Want this run on your product?
+
+The engine is free and open. What it cannot ship with is your users: personas
+grounded in your own research, and a calibration record that shows how the
+simulated findings compare with your real sessions.
+
+JEH3 Incorporated sets up both and runs the first test with your team.
+
+[Book a 30-minute intro call](https://tidycal.com/james.hoard/30-minute-meeting?utm_source=github&utm_medium=referral&utm_campaign=ux-personas)
+
+Built by James Hoard, Principal, JEH3 Incorporated. Design consultancy for
+brands and product teams.
+
 ## Files
 
 | File | Purpose |
