@@ -1,267 +1,161 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<title>UX Personas</title>
+<meta name="claude:search" content="Project page for UX Personas, a free Claude Code skill that turns user research into simulated users who try a design in a browser. Visitors watch two recorded sessions side by side on the same test page, see how the skill works, copy the install commands and open a guide. Dark, near-black page with a violet ribbon.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ux-personas — virtual users for design testing</title>
-<meta name="description" content="A Claude Code skill that turns user research and personas into virtual users for testing design prototypes.">
-<style>
-  :root {
-    --bg: #faf9f7; --surface: #ffffff; --ink: #1f2328; --muted: #59636e;
-    --accent: #0b57d0; --accent-ink: #ffffff; --border: #e3e1dc;
-    --code-bg: #f2f0ec; --warn-bg: #fff8e6; --warn-border: #e6c96b;
-    --good: #1a7f37;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #12141a; --surface: #1a1d24; --ink: #e6e6e3; --muted: #9aa2ad;
-      --accent: #7aa7ff; --accent-ink: #0d1117; --border: #2c313a;
-      --code-bg: #232730; --warn-bg: #2b2617; --warn-border: #8a7a3a;
-      --good: #4ac26b;
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  header.hero { padding: 64px 24px 48px; text-align: center; border-bottom: 1px solid var(--border); }
-  .hero h1 { font-size: 2.4rem; margin: 0 0 8px; letter-spacing: -0.02em; }
-  .hero p.tag { font-size: 1.15rem; color: var(--muted); max-width: 620px; margin: 0 auto 24px; }
-  .hero .cta a { display: inline-block; background: var(--accent); color: var(--accent-ink);
-    padding: 10px 22px; border-radius: 8px; font-weight: 600; margin: 4px 6px; }
-  .hero .cta a.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
-  nav.toc { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--border);
-    padding: 10px 24px; text-align: center; z-index: 5; font-size: 0.92rem; }
-  nav.toc a { margin: 0 10px; color: var(--muted); }
-  nav.toc a:hover { color: var(--accent); }
-  main { max-width: 780px; margin: 0 auto; padding: 24px 24px 80px; }
-  section { margin-top: 56px; }
-  h2 { font-size: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 8px; letter-spacing: -0.01em; }
-  h3 { font-size: 1.12rem; margin-top: 28px; }
-  code, pre { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; }
-  code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; }
-  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
-    padding: 14px 16px; overflow-x: auto; line-height: 1.5; }
-  pre code { background: none; padding: 0; }
-  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 0.93rem; display: block; overflow-x: auto; }
-  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
-  th { background: var(--code-bg); }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
-  .warn { background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 10px; padding: 16px 20px; }
-  .muted { color: var(--muted); }
-  .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
-  .flow .card { margin: 0; }
-  .flow h4 { margin: 0 0 6px; font-size: 1rem; }
-  .step-num { display: inline-block; background: var(--accent); color: var(--accent-ink);
-    width: 24px; height: 24px; border-radius: 50%; text-align: center; line-height: 24px;
-    font-weight: 700; font-size: 0.85rem; margin-right: 8px; }
-  footer { border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; color: var(--muted); font-size: 0.9rem; }
-  blockquote { border-left: 3px solid var(--accent); margin: 16px 0; padding: 4px 18px; color: var(--muted); font-style: italic; }
-</style>
+<meta name="description" content="A free Claude Code skill that turns user research into simulated users who try your design in a browser and report what stopped them.">
+<link rel="preload" href="page/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page/page.css">
 </head>
 <body>
-
-<header class="hero">
-  <h1>ux-personas</h1>
-  <p class="tag">A Claude Code skill that turns your user research into <strong>virtual users</strong> — persona-driven agents that click through your prototypes, struggle where real users would, and report what they found.</p>
-  <div class="cta">
-    <a href="https://github.com/jhoard/ux-personas">View on GitHub</a>
-    <a class="ghost" href="#install">Install</a>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<div id="room"></div>
+<header>
+  <a class="mark" href="https://jameshoard.com"><img src="page/jeh3.svg" width="58" height="29" alt="James Hoard’s portfolio"></a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#install">Install</a>
+    <a href="#guide">Guide</a>
+    <a href="https://github.com/jhoard/ux-personas">GitHub</a>
+  </nav>
 </header>
-
-<nav class="toc">
-  <a href="#how">How it works</a>
-  <a href="#install">Install</a>
-  <a href="#quickstart">Quick start</a>
-  <a href="#personas">Creating personas</a>
-  <a href="#schema">Schema</a>
-  <a href="#testing">Running tests</a>
-  <a href="#clients">Client engagements</a>
-  <a href="#verify">Verify</a>
-  <a href="#limits">Limitations</a>
-</nav>
-
-<main>
-
-<section id="how">
-  <h2>How it works</h2>
-  <p>Every serious simulated-user system converges on the same four layers. This skill implements them natively in Claude Code — no separate app, no separate API billing:</p>
-  <div class="flow">
-    <div class="card"><h4>1 · Persona ingestion</h4>Real research (or a described audience) becomes a structured persona file with behavioral fields that actually drive simulation.</div>
-    <div class="card"><h4>2 · Agent embodiment</h4>Each persona becomes an <em>isolated</em> agent that knows nothing about your design's intent — only who it is and what it's trying to do.</div>
-    <div class="card"><h4>3 · Browser driving</h4>The agent experiences your prototype through a real browser — clicking, scrolling, reading (or skimming) — in character, thinking aloud.</div>
-    <div class="card"><h4>4 · Synthesis</h4>Traces from all personas merge into an evidence-weighted findings report with verbatim quotes and a non-removable limitations footer.</div>
+<main id="main" tabindex="-1">
+  <div class="top">
+    <div class="words">
+      <h1>UX Personas</h1>
+      <p class="lead">Can a simulated user get stuck where a real person would?</p>
+    </div>
+    <div class="side">
+      <p>This free Claude Code skill turns your user research into personas that try your design in a browser. Then it reports what stopped each one, in their own words.</p>
+      <div class="ways"><a class="btn main" href="#install">Install it</a><a class="btn quiet" href="https://github.com/jhoard/ux-personas">See it on GitHub</a></div>
+    </div>
   </div>
-  <p>The isolation is the point: a persona agent is spawned with <em>only</em> its persona file and standing instructions. It cannot see your conversation, your rationale, or what you hoped it would find — which is what keeps the testing honest.</p>
-  <p class="muted">Inspired by <a href="https://github.com/neuhai/UXAgent">UXAgent</a> (Amazon Science / CHI 2025), rebuilt as a portable, skill-native workflow.</p>
-</section>
 
-<section id="install">
-  <h2>Install</h2>
-  <p>Requires <a href="https://claude.com/claude-code">Claude Code</a>.</p>
-  <pre><code>git clone https://github.com/jhoard/ux-personas.git
+  <div class="replay" id="replay" hidden>
+    <h2 class="hidden">Same persona, same page, one thing changed</h2>
+    <fieldset class="choice"><legend class="hidden">What is different about the two personas</legend></fieldset>
+    <div class="bar">
+      <p class="task">The task: <b></b></p>
+      <button type="button" class="btn" id="play">Pause</button>
+    </div>
+    <div class="pair"></div>
+    <p class="note">Two recorded sessions, replayed on the page they were tested on. Jordan is an invented persona, run twice with one trait changed. The words are from its transcripts, shortened.</p>
+  </div>
+
+  <section id="how" tabindex="-1">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="words">
+          <h3>Your research becomes a persona</h3>
+          <p>Bring interview notes, an old persona deck or just a description. Each persona is a plain text file, and every line in it changes how that person behaves in a test.</p>
+          <p>It also says where the persona came from, so a guess never passes for research.</p>
+        </div>
+        <div class="paper"><p class="from">Part of a persona file, from the documentation</p><pre><b>archetype:</b> <i>Delegated admin</i>
+<b>provenance:</b> <i>research</i>
+<b>confidence:</b> <i>high</i>
+<b>tech_fluency:</b> <i>low</i>
+<b>patience:</b> <i>low - gives up after ~2 failed attempts</i>
+<b>reading_style:</b> <i>skims</i>
+<b>accessibility:</b> <i>reading glasses; small tap targets are a real problem</i></pre></div>
+      </div>
+      <div class="step">
+        <div class="words">
+          <h3>Each persona works alone</h3>
+          <p>It gets a task and a browser. It never sees your reasoning or what you hope to hear, and giving up is an allowed answer.</p>
+          <p>Each one runs three times, so you can tell a pattern from a fluke.</p>
+        </div>
+        <div class="paper"><p class="from">One step from a recorded session, keyboard only</p><pre><b>saw</b>     <i>Focus on the help link.</i>
+<b>wanted</b>  <i>The email switch, which should be next.</i>
+<b>did</b>     <i>Pressed Tab.</i>
+<b>result</b>  <i>Focus jumped straight to “Save changes”.</i></pre><blockquote>“Hang on, it skipped the On thing entirely.”</blockquote></div>
+      </div>
+      <div class="step">
+        <div class="words">
+          <h3>Every finding is checked against the page</h3>
+          <p>If a persona complains about a button, the skill looks for that button. When it isn’t there, the finding is thrown out, and the report says so.</p>
+          <p>Personas made from real research count for more than invented ones.</p>
+        </div>
+        <div class="paper"><p class="from">A finding from the sample report</p><p class="found">The deactivate action is unreachable without insider interaction patterns</p><blockquote>“I don’t know what that little dot thing is, it doesn’t say anything.”<span>Dana, office manager, who gave up</span></blockquote><blockquote>“I got there fast because I know to poke at rows in admin tables, but a less experienced admin might not find it as quick.”<span>Priya, IT admin, who finished</span></blockquote><p><a href="https://github.com/jhoard/ux-personas/blob/main/examples/sample-findings-report.md">Read the whole report</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trust" tabindex="-1">
+    <h2>How far to trust it</h2>
+    <div class="two">
+      <div><h3>Where it’s strong</h3><p>Finding a path that is missing or hidden for a certain kind of person, comparing one version of a design with the next, and trying out a study before you spend time with real participants.</p></div>
+      <div><h3>Where it’s weak</h3><p>What people notice, and even more what they think, want or would pay for. It doesn’t replace research with real people. Every report says so, and that line can’t be removed.</p></div>
+      <div><h3>How the personas are tested</h3><p>The pairs above are the test. Two copies of one persona differ in a single trait, and that trait should decide the outcome. A different AI model then judges whether each stayed in character.</p></div>
+      <div><h3>What the last test showed</h3><p>All 16 sessions went the way they should. That was one run each, so it’s a good first result and not a success rate. <a href="https://github.com/jhoard/ux-personas/blob/main/docs/verify-run-2026-12-11.md">Read the setup and its limits</a></p></div>
+    </div>
+  </section>
+
+  <section id="install" tabindex="-1">
+    <h2>Install it</h2>
+    <div class="install">
+      <p>You need <a href="https://claude.com/claude-code">Claude Code</a>. Run these three lines in a terminal:</p>
+      <div class="paper"><pre id="cmd"><i>git clone https://github.com/jhoard/ux-personas.git
 ln -sfn "$(pwd)/ux-personas" ~/.claude/skills/ux-personas
-mkdir -p ~/.claude/personas</code></pre>
-  <p>That's it. The skill auto-registers on your next Claude Code session (or immediately in a running one). Verify with <code>/ux-personas</code>.</p>
-  <div class="card">
-    <strong>Why a symlink?</strong> The repo stays git-managed wherever you keep code, while Claude Code sees it at the path it expects. <code>git pull</code> in the clone updates the live skill.
-  </div>
-</section>
+mkdir -p ~/.claude/personas</i></pre><button type="button" class="btn" data-copy="cmd" hidden>Copy</button></div>
+      <p>Then ask in your own words, or use the command:</p>
+      <div class="paper"><pre id="first"><i>/ux-personas create a persona from my interview notes in research/interviews.md</i></pre><button type="button" class="btn" data-copy="first" hidden>Copy</button></div>
+      <p class="hidden" role="status" id="copied"></p>
+    </div>
+  </section>
 
-<section id="quickstart">
-  <h2>Quick start</h2>
-  <p><span class="step-num">1</span><strong>Create a persona.</strong> In Claude Code, from any project:</p>
-  <pre><code>/ux-personas create a persona from my interview notes in research/interviews.md</code></pre>
-  <p><span class="step-num">2</span><strong>Serve a prototype.</strong> Any local HTML works:</p>
-  <pre><code>python3 -m http.server 8080 --directory ./prototypes</code></pre>
-  <p><span class="step-num">3</span><strong>Run a test:</strong></p>
-  <pre><code>/ux-personas test http://localhost:8080/checkout.html with maria and raj — task "Find and change the shipping address"</code></pre>
-  <p><span class="step-num">4</span><strong>Read the report</strong> at <code>ux-tests/&lt;date&gt;-&lt;task&gt;.md</code> — outcomes per persona, ranked findings with verbatim think-aloud quotes, divergences between personas, and expert-lens observations.</p>
-  <p>You don't need the slash command — natural phrasing works: <em>"test this flow with my personas"</em>, <em>"import the personas from this old deck"</em>.</p>
-</section>
-
-<section id="personas">
-  <h2>Creating personas</h2>
-  <p>One entry point, three routes, chosen by what you actually have. Every persona is stamped with <strong>provenance</strong> so speculation never masquerades as research:</p>
-  <table>
-    <tr><th>You have</th><th>Provenance</th><th>What happens</th></tr>
-    <tr><td>Interview notes, transcripts, surveys, support tickets</td><td><code>research</code></td><td>The skill extracts behavioral evidence, proposes distinct persona clusters, and builds the ones you pick. Every simulation field cites evidence or is marked <code>(inferred)</code>. Verbatim participant quotes are preserved.</td></tr>
-    <tr><td>Existing persona docs (any format)</td><td><code>imported</code></td><td>Restructured into the schema. Classic marketing personas usually lack the behavioral fields — the skill asks you to fill each gap. Defaults to <code>confidence: medium</code>.</td></tr>
-    <tr><td>Just a description ("solo contractors, 40s, low tech fluency")</td><td><code>generated</code></td><td>Drafts personas, asks sharpening questions for uncertain fields. Locked to <code>confidence: low</code> — never silently upgraded.</td></tr>
-  </table>
-  <p>Personas save to a <strong>global library</strong> (<code>~/.claude/personas/</code>, reusable everywhere) or a <strong>project folder</strong> (<code>./personas/</code>, self-contained and handable to a client). A project persona with the same name shadows the global one.</p>
-</section>
-
-<section id="schema">
-  <h2>The persona schema</h2>
-  <p>One persona = one Markdown file. The frontmatter fields exist because they <em>change agent behavior in a test</em> — not for documentation decoration:</p>
-  <pre><code>---
-name: maria-the-overbooked-owner
-display_name: Maria Delgado (invented)   # marked when sources are anonymized
-archetype: Delegated admin
-provenance: research        # research | imported | generated
-confidence: high            # high | medium | low
-sources:
-  - interviews/2026-07-admin-study.md
-created: 2026-08-18
-client: MedCorp             # optional engagement tag
-# --- simulation-critical fields ---
-tech_fluency: low           # low | medium | high
-patience: low - gives up after ~2 failed attempts
-reading_style: skims        # skims | scans-headers | reads-thoroughly
-domain_knowledge: expert in her trade, novice in software vocabulary
-accessibility: reading glasses; small tap targets are a real problem
----
-
-## Goals
-## Frustrations        (verbatim quotes when research exists)
-## Behavioral notes    ("abandons rather than create an account")
-## Context</code></pre>
-  <h3>How fields drive behavior</h3>
-  <table>
-    <tr><th>Field</th><th>In a test run…</th></tr>
-    <tr><td><code>tech_fluency: low</code></td><td>Only labeled, conventional controls register as clickable. Unlabeled icons ("⋯", gear glyphs, hover-revealed menus) are invisible in practice. Jargon confuses, spoken aloud.</td></tr>
-    <tr><td><code>tech_fluency: high</code></td><td>Expects RBAC, audit logs, bulk actions in conventional places; uses search first; reads errors fully. Also skips wizards, resents hand-holding, and flags what's <em>missing</em> — absent confirmations, missing audit trails.</td></tr>
-    <tr><td><code>patience</code></td><td>Treated literally. Exploratory clicks count as failed attempts. Giving up is a valid outcome — and a finding.</td></tr>
-    <tr><td><code>reading_style: skims</code></td><td>Body copy and helper text effectively don't exist. Buried CTAs go unfound.</td></tr>
-    <tr><td><code>input_mode: keyboard-only</code> (optional)</td><td>No pointer at all. A control that cannot be reached with Tab does not exist, however visible it is. Also <code>touch</code> (no hover) and <code>screen-reader</code> (a labeled proxy).</td></tr>
-    <tr><td><code>reference_tools</code> (extension)</td><td>Expectations transfer: "in Okta this is on the user detail page — I checked there twice."</td></tr>
-  </table>
-</section>
-
-<section id="testing">
-  <h2>Running tests</h2>
-  <pre><code>/ux-personas test &lt;url&gt; with &lt;personas&gt; — task "&lt;the flow to attempt&gt;"</code></pre>
-  <ul>
-    <li><strong>Preflight:</strong> personas validated, URL checked (the skill offers to serve a local folder if you gave a file path). Failures stop the run — the skill never "tests" from imagination.</li>
-    <li><strong>One isolated agent per persona per run</strong>, three runs by default, one session at a time, each capped at 25 browser actions. Add <code>runs 1</code> for a quick look, <code>viewport mobile</code> for a phone-sized test.</li>
-    <li><strong>Evidence check:</strong> every friction moment names the exact control it is about. After the session that control is looked up on the page, and a second model checks the persona stayed within its own constraints. Evidence that fails is listed as discarded, never quietly dropped.</li>
-    <li><strong>Outcomes:</strong> <code>completed</code> · <code>gave-up</code> (a finding!) · <code>blocked</code> · <code>incomplete (technical)</code> (not a finding — a harness problem, disclosed separately).</li>
-  </ul>
-  <h3>Anatomy of a report</h3>
-  <table>
-    <tr><th>Section</th><th>What it tells you</th></tr>
-    <tr><td>Run summary</td><td>Per-persona outcomes across runs, steps, stall point — with provenance/confidence labels so "blocked (research/high)" reads differently from "blocked (generated/low)". An outcome that flips between runs is flagged.</td></tr>
-    <tr><td>Findings</td><td>Verified friction, ranked by evidence weight: research personas count by confidence and by the share of runs the problem appeared in; generated personas count as one voice in total. Each finding carries an evidence type, a usability heuristic, and where relevant a WCAG 2.2 candidate for a person to confirm.</td></tr>
-    <tr><td>Observations to check</td><td>Things a persona did not notice although they were there. Simulated users are a poor guide to where people look, so these are prompts, not results.</td></tr>
-    <tr><td>Divergences</td><td>Where personas behaved differently and why that's informative ("Raj completed via search; Maria never discovered search exists").</td></tr>
-    <tr><td>Expert-lens findings</td><td>Governance and trust gaps — missing confirmations, audit trails, bulk actions — kept separate because they route to different fixes.</td></tr>
-    <tr><td>Stated attitudes</td><td>In-character opinions, quoted and never ranked. Simulated users agree too readily.</td></tr>
-    <tr><td>Discarded evidence</td><td>Everything the evidence check threw out, with the reason.</td></tr>
-    <tr><td>Limitations footer</td><td>Fixed, non-removable. See below.</td></tr>
-  </table>
-  <p>See a real one: <a href="https://github.com/jhoard/ux-personas/blob/main/examples/sample-findings-report.md">examples/sample-findings-report.md</a> — from the skill's own v1 acceptance run, where a low-fluency persona correctly gave up on a hover-only menu and a high-fluency admin flagged the missing audit trail. It predates the v2 report format.</p>
-  <h3>After the first test</h3>
-  <table>
-    <tr><th>Command</th><th>Use it when</th></tr>
-    <tr><td><code>retest &lt;prior report&gt; [&lt;url&gt;]</code></td><td>You changed the design. Re-runs the same personas, task, and configuration and reports each earlier finding as resolved, partially resolved, persists, or moved, plus anything that got worse.</td></tr>
-    <tr><td><code>compare &lt;A&gt; vs &lt;B&gt; with &lt;personas&gt; — task "…"</code></td><td>You have two variants. Reports what each persona did on each. Never a winner, a percentage, or a significance claim.</td></tr>
-    <tr><td><code>calibrate &lt;report&gt; against &lt;real session notes&gt;</code></td><td>You ran real sessions on the same task. Matches simulated findings to what people actually did and keeps a per-project ledger, so later reports can state "confirmed 7 of 11, coverage 7 of 12, from 9 real participants".</td></tr>
-  </table>
-</section>
-
-<section id="clients">
-  <h2>Client engagements</h2>
-  <p>The schema is deliberately two-layer: a universal core (how any human behaves at an interface) plus a free-form <code>attributes:</code> extension per engagement. Declare what a client's personas must capture in <code>personas/_schema.md</code> and every creation flow will prompt for it.</p>
-  <p>The repo ships a starter for <strong>enterprise governance/admin</strong> work — copy <a href="https://github.com/jhoard/ux-personas/blob/main/starters/enterprise-governance.md"><code>starters/enterprise-governance.md</code></a> to your project's <code>personas/_schema.md</code> to capture:</p>
-  <pre><code>role_scope          # what they administer
-permissions_level   # global admin | delegated admin | auditor | end user
-compliance_context  # SOC2, HIPAA, FedRAMP...
-risk_posture        # "blocks first" vs "enables, monitors"
-approval_chain      # can they act unilaterally?
-reference_tools     # Okta, ServiceNow... expectations transfer from these</code></pre>
-  <p>A persona who <em>can't act unilaterally</em> tests flows differently — they hunt for export and share-for-approval paths, and their absence becomes a finding no consumer-style persona would surface.</p>
-  <p>Three more starters ship in <a href="https://github.com/jhoard/ux-personas/tree/main/starters"><code>starters/</code></a>: <strong>ecommerce storefront</strong>, <strong>consumer subscription</strong>, and <strong>multi-generation household</strong>.</p>
-</section>
-
-<section id="verify">
-  <h2>Does the simulation actually work?</h2>
-  <p>A persona's fields are only worth having if they change what the agent does — and only
-  trustworthy if they haven't been tightened so far the persona can't succeed at anything.
-  <code>verify</code> proves both.</p>
-  <p>For a trait, it builds two personas identical except that trait, set to <strong>opposing
-  poles</strong>, runs each against an arena whose outcome the trait should decide. The arena records what
-  actually happened, so whether the goal was reached is read from page state. A judge
-  <strong>on a different model</strong> then reads each trace and returns <code>expressed</code>,
-  <code>correctly-suppressed</code>, or <code>violated</code>. Passing requires both arms correct:</p>
-  <table>
-    <tr><th>Result</th><th>Meaning</th></tr>
-    <tr><td>Both arms correct</td><td>Binding and not over-tight — ship</td></tr>
-    <tr><td>Constrained arm succeeds anyway</td><td>The rule is decoration, not behavior — tighten it</td></tr>
-    <tr><td>Capable arm fails too</td><td>The rule is crippling the persona — loosen it</td></tr>
-  </table>
-  <p>That third row is what a single-arm check cannot see, and it is the failure mode that turns a
-  testing instrument into a machine that manufactures findings.</p>
-  <table>
-    <tr><th>Trait</th><th>Status</th></tr>
-    <tr><td><code>tech_fluency</code>, <code>reading_style</code>, <code>patience</code></td><td>Verified with personas: 2026-08 (v1), 2026-12-11 (v2)</td></tr>
-    <tr><td><code>input_mode: keyboard-only</code>, <code>domain_knowledge</code>, traits in combination</td><td>Verified with personas 2026-12-11 (v2)</td></tr>
-  </table>
-  <p>The December run was one session per arm in a headless browser, with a judge on a different
-  model. All sixteen arms were correct. That is a first result, not a rate:
-  <a href="https://github.com/jhoard/ux-personas/blob/main/docs/verify-run-2026-12-11.md">configuration and limits</a>.</p>
-  <p class="muted">Method adapted from <a href="https://arxiv.org/abs/2608.04205">MatrAIx</a>,
-  which validated persona-agent behavior across 400 controlled trials (91.5% adherence).</p>
-</section>
-
-<section id="limits">
-  <h2>Honest limitations</h2>
-  <div class="warn">
-    <p><strong>Simulated users are not research participants.</strong> They cannot experience real emotion, produce genuinely novel behavior, or represent statistical prevalence. They are documented to be unreliable for concept validation (they tend to praise concepts). Every report this skill produces carries this warning, non-removably — including reports that end up in client deliverables.</p>
-  </div>
-  <p>Where they're genuinely strong: finding where a path is <strong>missing or hidden</strong> for a given kind of user ("can this persona complete the task?" is behavioral, not attitudinal), cheap iteration between design revisions, and piloting studies before you spend real-participant time. They are weaker at what people notice on a screen, and weakest at what people think, want, or would pay for. Validate any expensive decision with real users.</p>
-  <p class="muted">What changed in v2 and the research behind it: <a href="https://github.com/jhoard/ux-personas/blob/main/docs/v2-research-basis.md">docs/v2-research-basis.md</a> · <a href="https://github.com/jhoard/ux-personas/blob/main/CHANGELOG.md">CHANGELOG</a></p>
-  <h3>Portability</h3>
-  <p>Everything except <code>SKILL.md</code> is harness-agnostic prose — persona files, agent instructions, report templates. Porting to another agent harness means rewriting one orchestration page. Your persona library is plain Markdown that any tool (or human) can read.</p>
-</section>
-
+  <section id="guide" tabindex="-1">
+    <h2>Guide</h2>
+    <div class="guide">
+      <details name="guide"><summary><h3>Making personas</h3></summary><div class="in">
+        <p>Start with whatever you have. The persona file records where it came from.</p>
+        <dl class="terms">
+          <div><dt>Interviews, surveys or support tickets</dt><dd>The skill suggests groups of people it sees and builds the ones you pick. Each field points to its evidence.<span class="as">Saved as <code>research</code></span></dd></div>
+          <div><dt>Persona documents you already have</dt><dd>Most say little about behavior, so the skill asks you to fill the gaps.<span class="as">Saved as <code>imported</code>, medium confidence</span></dd></div>
+          <div><dt>Only a description</dt><dd>It drafts the persona and asks about what it isn’t sure of.<span class="as">Saved as <code>generated</code>, low confidence</span></dd></div>
+          <div><dt>Where they are kept</dt><dd>In your own library for use anywhere, or in a project folder you can hand to a client.<span class="as"><code>~/.claude/personas/</code> or <code>./personas/</code></span></dd></div>
+        </dl>
+      </div></details>
+      <details name="guide"><summary><h3>What each trait does</h3></summary><div class="in">
+        <p>Every trait changes what the persona does in a test.</p>
+        <dl class="terms">
+          <div><dt>Ease with software</dt><dd>Someone uneasy only clicks labeled, familiar controls. Someone at ease expects search and bulk actions, and says what is missing.<span class="as"><code>tech_fluency</code></span></dd></div>
+          <div><dt>Patience</dt><dd>Taken literally. Exploring counts as a failed attempt, and giving up is a finding.<span class="as"><code>patience</code></span></dd></div>
+          <div><dt>Reading</dt><dd>Someone who skims doesn’t see body text or helper text.<span class="as"><code>reading_style</code></span></dd></div>
+          <div><dt>Knowing the trade</dt><dd>Which of its words make sense, and which mean nothing.<span class="as"><code>domain_knowledge</code></span></dd></div>
+          <div><dt>Keyboard, mouse or touch</dt><dd>With only a keyboard, a control that Tab can’t reach doesn’t exist. There is also a stand-in for a screen reader. It hasn’t been tested, and never replaces testing with people who use one.<span class="as"><code>input_mode</code></span></dd></div>
+        </dl>
+      </div></details>
+      <details name="guide"><summary><h3>Running a test</h3></summary><div class="in">
+        <div class="paper"><pre><i>/ux-personas test http://localhost:8080/checkout.html with maria and raj — task "Find and change the shipping address"</i></pre></div>
+        <dl class="terms">
+          <div><dt>How many sessions</dt><dd>Each persona runs three times, one after another. Four personas make 12 sessions.<span class="as">Add <code>runs 1</code> for a quick look</span></dd></div>
+          <div><dt>How long each one lasts</dt><dd>Until the persona finishes or gives up, with at most 25 browser actions.</dd></div>
+          <div><dt>On a phone</dt><dd>The same test in a phone-sized window.<span class="as">Add <code>viewport mobile</code></span></dd></div>
+          <div><dt>What you get</dt><dd>A report of who finished and who gave up, the findings in order of evidence, and everything that was thrown out.<span class="as">Saved in <code>ux-tests/</code></span></dd></div>
+        </dl>
+      </div></details>
+      <details name="guide"><summary><h3>After the first test</h3></summary><div class="in">
+        <dl class="terms">
+          <div><dt>You changed the design</dt><dd>The same personas try again. Each earlier finding is marked as resolved, partly resolved, still there or moved.<span class="as"><code>retest</code></span></dd></div>
+          <div><dt>You have two versions</dt><dd>It reports what each persona did on each, and never names a winner.<span class="as"><code>compare</code></span></dd></div>
+          <div><dt>You ran sessions with real people</dt><dd>It matches the simulated findings to what they did, and keeps a record for the project.<span class="as"><code>calibrate</code></span></dd></div>
+          <div><dt>You want to check the personas</dt><dd>It repeats the test replayed at the top of this page.<span class="as"><code>verify</code></span></dd></div>
+        </dl>
+      </div></details>
+      <details name="guide"><summary><h3>Personas for one kind of product</h3></summary><div class="in">
+        <p>A project can ask for extra details, such as who has to approve a change or which tools a person already knows. Four <a href="https://github.com/jhoard/ux-personas/tree/main/starters">starting points</a> come with the skill: enterprise governance, online store, consumer subscription, and a household of several generations.</p>
+      </div></details>
+      <details name="guide"><summary><h3>The research behind it</h3></summary><div class="in">
+        <p>Inspired by <a href="https://github.com/neuhai/UXAgent">UXAgent</a>. The paired test is adapted from <a href="https://arxiv.org/abs/2608.04205">MatrAIx</a>, and reading the outcome from the page follows <a href="https://arxiv.org/abs/2610.04379">AgentPersonaBench</a>. The <a href="https://github.com/jhoard/ux-personas/blob/main/docs/v2-research-basis.md">full list</a> is in the repository.</p>
+      </div></details>
+    </div>
+  </section>
 </main>
-
-<footer>
-  <p>Built by <a href="https://github.com/jhoard">James Hoard</a> · Inspired by <a href="https://arxiv.org/abs/2502.12561">UXAgent (CHI 2025)</a> · Fidelity method from <a href="https://arxiv.org/abs/2608.04205">MatrAIx</a> · <a href="https://github.com/jhoard/ux-personas/blob/main/LICENSE">MIT License</a></p>
-</footer>
-
+<footer><p>Directed by <a href="https://jameshoard.com">James Hoard</a>. AI agents wrote the code.</p><p><a href="https://github.com/jhoard/ux-personas/blob/main/LICENSE">MIT License</a></p></footer>
+<script src="page/arenas.js"></script>
+<script src="page/page.js"></script>
 </body>
 </html>
