@@ -69,11 +69,11 @@ const POINTER = '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 2.5
 let test = TESTS[0], arms = [], n = 0, timer = 0, playing = false, seen = false, soon = [];
 
 function build() {
-  pair.replaceChildren(); $('.task b', box).textContent = test.task; $('.count', box).textContent = `Test ${TESTS.indexOf(test) + 1} of ${TESTS.length}. Jordan’s task:`;
+  pair.replaceChildren(); $('.task b', box).textContent = test.task; const at = TESTS.indexOf(test) + 1; $('.count', box).textContent = `Test ${at} of ${TESTS.length}. `; $('.place', box).textContent = `${at} / ${TESTS.length}`;
   arms = test.arms.map((a) => {
     const f = document.createElement('figure'); f.className = 'arm';
-    f.innerHTML = '<figcaption><h3></h3><span class="end"></span></figcaption><p class="said"><span class="did"></span> <span class="quote"></span></p><div class="screen" aria-hidden="true" inert><div class="sheet"></div><div class="cursor">' + POINTER + '</div><div class="ring" hidden></div></div>';
-    $('h3', f).textContent = a.who; $('.end', f).textContent = a.end; pair.append(f);
+    f.innerHTML = '<figcaption><h3></h3><span class="end"><svg class="i" aria-hidden="true"><use/></svg><span></span></span></figcaption><p class="said"><span class="did"></span> <span class="quote"></span></p><div class="screen" aria-hidden="true" inert><div class="sheet"></div><div class="cursor">' + POINTER + '</div><div class="ring" hidden></div></div>';
+    $('h3', f).textContent = a.who; $('.end span', f).textContent = a.end; $('.end use', f).setAttribute('href', a.end === 'Finished' ? '#i-yes' : '#i-no'); pair.append(f);
     const sheet = $('.sheet', f), host = document.createElement('div'); sheet.append(host);
     return { a, f, sheet, root: host.attachShadow({ mode: 'open' }), cursor: $('.cursor', f), ring: $('.ring', f), screen: $('.screen', f), y: 0 };
   });
@@ -104,11 +104,11 @@ function step(m, i, now) {
     s.then?.(m.root); if (i === m.a.steps.length - 1) m.f.classList.add('over');
   };
   // the menu's button only has a place once the menu is open, so aim first, act on arrival
-  aim(m, s); $('.did', m.f).textContent = 'Jordan ' + s.did[0].toLowerCase() + s.did.slice(1) + '.'; $('.quote', m.f).textContent = s.quote ? '“' + s.quote + '”' : '';
+  aim(m, s); $('.did', m.f).textContent = 'Jordan ' + s.did[0].toLowerCase() + s.did.slice(1) + '.'; $('.quote', m.f).textContent = s.quote ? '“' + s.quote + '”' : ''; $('.did', m.f).classList.toggle('hidden', !!s.quote); // the screen shows what happens, so the words are only what was said
   if (now) act(); else soon.push(setTimeout(act, s.how === 'key' ? 0 : 800));
 }
 const long = () => Math.max(...test.arms.map((a) => a.steps.length));
-function say() { play.firstChild.textContent = playing ? 'Pause' : n >= long() ? 'Play again' : 'Play'; }
+function say() { const [icon, name] = playing ? ['pause', 'Pause'] : n >= long() ? ['again', 'Play again'] : ['play', 'Play']; $('use', play).setAttribute('href', '#i-' + icon); $('svg', play).classList.toggle('fill', icon !== 'again'); play.title = name; play.setAttribute('aria-label', name); }
 function go() {
   clearTimeout(timer); if (!playing) return;
   if (n >= long()) { playing = false; say(); return; }
@@ -117,7 +117,8 @@ function go() {
 function finish() { reset(); arms.forEach((m) => m.a.steps.forEach((s, i) => step(m, i, true))); n = long(); playing = false; clearTimeout(timer); say(); }
 function start() { reset(); playing = true; say(); timer = setTimeout(go, 500); }
 
-$('#next').addEventListener('click', () => { clearTimeout(timer); test = TESTS[(TESTS.indexOf(test) + 1) % TESTS.length]; build(); if (calm.matches) finish(); else start(); });
+const turn = (d) => () => { clearTimeout(timer); test = TESTS[(TESTS.indexOf(test) + d + TESTS.length) % TESTS.length]; build(); if (calm.matches) finish(); else start(); };
+$('#next').addEventListener('click', turn(1)); $('#back').addEventListener('click', turn(-1));
 play.addEventListener('click', () => { if (playing) { playing = false; clearTimeout(timer); say(); } else if (n >= long()) start(); else { playing = true; say(); go(); } });
 box.hidden = false; build();
 if (calm.matches) finish(); else { say();
@@ -131,7 +132,7 @@ addEventListener('pointerdown', () => document.documentElement.classList.add('mo
 // copy buttons
 document.querySelectorAll('[data-copy]').forEach((b) => { b.hidden = false; b.addEventListener('click', async () => {
   let ok = true; try { await navigator.clipboard.writeText($('#' + b.dataset.copy).textContent); } catch { ok = false; const r = document.createRange(); r.selectNodeContents($('#' + b.dataset.copy)); getSelection().removeAllRanges(); getSelection().addRange(r); }
-  b.firstChild.textContent = ok ? 'Copied' : 'Selected'; $('#copied').textContent = ok ? 'Copied' : 'The text is selected, copy it with your keyboard'; setTimeout(() => { b.firstChild.textContent = 'Copy'; }, 1800); }); });
+  if (ok) $('use', b).setAttribute('href', '#i-check'); $('#copied').textContent = ok ? 'Copied' : 'The text is selected, copy it with your keyboard'; setTimeout(() => { $('use', b).setAttribute('href', '#i-copy'); }, 1800); }); });
 
 // buttons fill from the left with fine grains, the same as on the portfolio
 document.querySelectorAll('.btn').forEach((b) => {
