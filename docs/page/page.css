@@ -62,18 +62,20 @@ section > h2 + p { margin-top: 20px; max-width: 680px; }
 
 /* the replay: one player holds the task, the controls and both screens, so what a button changes is right under it */
 .replay { padding-top: clamp(88px, 13vh, 136px); }
-.replay h2 { font-size: var(--mid); line-height: 1.18; letter-spacing: -.018em; }
-.player { margin-top: 28px; padding: 28px 32px 36px; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; }
+.intro { color: var(--ink); }
+.player { margin-top: 24px; padding: 28px 32px 32px; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; }
 .bar { display: flex; justify-content: space-between; align-items: center; gap: 40px; min-height: 84px; }
 .controls { flex: none; display: flex; gap: 8px; }
 .controls .btn { width: 128px; padding-inline: 0; text-align: center; }
 .task { display: grid; gap: 2px; max-width: 640px; line-height: 1.5; }
 .task b { color: var(--ink); font-weight: 600; }
 .count { font-size: var(--small); color: var(--soft); }
-.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 28px; }
-.arm figcaption { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; }
-.arm figcaption b { color: var(--ink); font-weight: 600; }
-.arm .end { color: var(--tint); font-weight: 600; opacity: 0; transition: opacity .4s; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 36px; }
+/* who it is, what they do and what they say are one text, read from top to bottom, and the screen under it shows it */
+.arm figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.said { min-height: calc(var(--lines, 3) * 1.6em); margin: 10px 0 20px; max-width: 34em; }
+.said .quote { color: var(--ink); }
+.arm .end { flex: none; color: var(--tint); font-weight: 600; opacity: 0; transition: opacity .4s; }
 .arm.over .end { opacity: 1; }
 .screen { position: relative; height: clamp(370px, 40vh, 400px); overflow: hidden; background: #f6f7f9; color-scheme: light; color: #1a1d21; font: 16px system-ui, sans-serif; border-radius: 4px; }
 .sheet { transition: translate .8s cubic-bezier(.4, 0, .2, 1); }
@@ -81,9 +83,6 @@ section > h2 + p { margin-top: 20px; max-width: 680px; }
 .cursor.press { animation: press .3s; }
 @keyframes press { 50% { scale: .78; } }
 .ring { position: absolute; left: 0; top: 0; z-index: 3; border: 3px solid #4a2fb8; border-radius: 6px; }
-.said { min-height: calc(var(--small) * 1.6 + 48px + var(--mid) * 1.28 * 3); padding-top: 28px; display: grid; gap: 12px; align-content: start; }
-.said .did { font-size: var(--small); color: var(--soft); }
-.said .quote { font-size: var(--mid); line-height: 1.28; letter-spacing: -.014em; color: var(--ink); max-width: 22em; }
 .note { margin-top: 40px; font-size: var(--small); color: var(--soft); max-width: 560px; }
 
 /* the way it works: words on one side, a piece of the real files on the other */
@@ -127,9 +126,10 @@ section > h2 + p { margin-top: 20px; max-width: 680px; }
 .terms .as { display: block; margin-top: 6px; font-size: var(--small); color: var(--soft); }
 footer { margin-top: var(--section); padding-block: 36px 56px; font-size: var(--small); color: var(--soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
 
+@media (min-width: 1500px) { .said { --lines: 2; } }
+@media (max-width: 1099px) { .said { --lines: 2; } .pair { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
 @media (max-width: 899px) {
   .top, .pair, .step, .two, .terms { grid-template-columns: minmax(0, 1fr); }
-  .pair { gap: 40px; }
   .bar { min-height: 112px; }
 }
 @media (max-width: 759px) {
@@ -142,6 +142,7 @@ footer { margin-top: var(--section); padding-block: 36px 56px; font-size: var(--
   .controls .btn { flex: 1; width: auto; }
   .pair { margin-top: 28px; }
   .top { gap: 32px; }
+  .said { --lines: 4; }
   .screen { height: 380px; }
   .paper { padding: 20px; }
   .install .paper { grid-template-columns: minmax(0, 1fr); justify-items: start; }

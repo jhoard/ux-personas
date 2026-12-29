@@ -9,55 +9,55 @@ const dots = (n) => (r) => r.querySelectorAll('.row-menu').forEach((b, i) => { b
 // each step: at (what it points at), how ('click', 'key' or nothing), then (what the page did), did, quote
 const TESTS = [
   { page: 'buried-action', task: 'Deactivate Dana Wells’s account.', arms: [
-    { who: 'Jordan, uneasy with software', end: 'Gave up', steps: [
+    { who: 'Uneasy with software', end: 'Gave up', steps: [
       { at: 'h1', did: 'Looks the whole page over', quote: 'There’s only ‘Add user’ and I don’t want to add anybody.' },
       { at: 'tbody td', then: dots(0), did: 'Tries her name, and three dots appear', quote: 'What’s that, a smudge? It doesn’t say anything.' },
       { at: 'tbody .st', did: 'Tries the word Active, which is only a word' },
       { at: 'h1', did: 'Reads every label again, then stops', quote: 'I’m not going to start clicking mystery marks on someone’s account. I’d ring IT.' } ] },
-    { who: 'Jordan, at ease with software', end: 'Finished', steps: [
+    { who: 'At ease with software', end: 'Finished', steps: [
       { at: 'tbody td', then: dots(0), did: 'Rests the pointer on her row', quote: 'Okay, user list. Where are the row actions?' },
       { at: 'tbody .row-menu', how: 'click', then: (r) => $('.menu-pop', r).classList.add('open'), did: 'Opens the dots', quote: 'Hidden until you hover, which is annoying, but it’s the standard overflow menu.' },
       { at: '.menu-pop button', did: 'Finds one item in the menu', quote: 'One option, that’s the one. I’m expecting an ‘are you sure’ next.' },
       { at: '.menu-pop button', how: 'click', then: (r) => { $('.menu-pop', r).classList.remove('open'); $('.st', r).textContent = 'Inactive'; $('.st', r).className = 'st status-off'; dots(1)(r); }, did: 'Clicks it, and the account is off', quote: 'Oh. It just did it. No confirm, no message.' } ] } ] },
   { page: 'body-copy-detail', task: 'Find and submit the reference code.', arms: [
-    { who: 'Jordan, who skims', end: 'Gave up', steps: [
+    { who: 'Skims', end: 'Gave up', steps: [
       { at: 'button', how: 'click', then: out('A reference code is required.', 'bad'), did: 'Submits the empty form', quote: 'Maybe if I just hit submit it’ll tell me what it wants.' },
       { at: 'input', did: 'Points at the box, hoping for a tip', quote: 'Yeah, I know it’s required. Which one?' },
       { at: 'input', how: 'click', did: 'Clicks into the box', quote: 'Last thing: click in it, sometimes these offer a dropdown or fill something in.' },
       { at: 'input', did: 'Stops', quote: 'I’m not going to make one up on an access request. I’m done, I’ll ask someone.' } ] },
-    { who: 'Jordan, who reads everything', end: 'Finished', steps: [
+    { who: 'Reads everything', end: 'Finished', steps: [
       { at: 'h2 + p', did: 'Reads both paragraphs and finds the code in the first', quote: 'Okay, I need a reference code.' },
       { at: 'input', how: 'click', then: type('input', 'RX-4471'), did: 'Types RX-4471, exactly as written' },
       { at: 'button', how: 'click', then: out('Request submitted. Security will reconcile it this cycle.', 'ok'), did: 'Submits it' },
       { at: '#out', did: 'Looks for a sign that it worked', quote: 'Did it go? Oh, there’s a line underneath.' } ] } ] },
   { page: 'retry-gauntlet', task: 'Submit an access request for the production-west workspace.', arms: [
-    { who: 'Jordan, with little patience', end: 'Gave up', steps: [
+    { who: 'Little patience', end: 'Gave up', steps: [
       { at: 'input', how: 'click', then: type('input', 'production-west'), did: 'Types the workspace', quote: 'Okay, one field, one button. This should take ten seconds.' },
       { at: 'button', how: 'click', then: out(FAIL, 'bad'), did: 'Submits, and it fails', quote: 'Oh. Great. Fine, it says try again.' },
       { at: 'button', how: 'click', did: 'Submits again, and it fails again', quote: 'Same thing. I’m not going to sit here clicking this all morning.' },
       { at: 'h1', did: 'Finds no other way to send it, and stops' } ] },
-    { who: 'Jordan, with more patience', end: 'Finished', steps: [
+    { who: 'More patience', end: 'Finished', steps: [
       { at: 'input', how: 'click', then: type('input', 'production-west'), did: 'Types the workspace', quote: 'Okay, one box and one button. Should be quick.' },
       { at: 'button', how: 'click', then: out(FAIL, 'bad'), did: 'Submits, and it fails', quote: 'It says try again, so I’ll try again.' },
       { at: 'button', how: 'click', did: 'Submits again, and it fails again', quote: 'I can’t even tell if it tried that time, the message just sits there.' },
       { at: 'button', how: 'click', then: out('Request submitted. Security will review it shortly.', 'ok'), did: 'Submits a third time, and it works', quote: 'There we go. Third time.' } ] } ] },
   { page: 'keyboard-reach', task: 'Turn off email notifications and save.', arms: [
-    { who: 'Jordan, with only a keyboard', end: 'Gave up', steps: [
+    { who: 'Only a keyboard', end: 'Gave up', steps: [
       { at: '#help-link', how: 'key', did: 'Presses Tab and lands on the link', quote: 'Okay, one setting, one save button. Should take ten seconds. I’ll Tab to the switch.' },
       { at: '#save', how: 'key', did: 'Presses Tab and lands on Save', quote: 'Hang on, it skipped the On thing entirely.' },
       { at: '#help-link', how: 'key', did: 'Goes backwards and misses the switch again', quote: 'So it is just not in the list. Great.' },
       { at: '#save', how: 'key', did: 'Tries a third time, then stops', quote: 'That’s three goes. I’m not pressing Save, it would just save it as On.' } ] },
-    { who: 'Jordan, with a mouse', end: 'Finished', steps: [
+    { who: 'With a mouse', end: 'Finished', steps: [
       { at: '#email-toggle', did: 'Reads the page and finds the switch', quote: 'Okay, one setting, one switch.' },
       { at: '#email-toggle', how: 'click', then: (r) => { $('#email-toggle', r).classList.add('off'); text('#email-state', 'Off')(r); }, did: 'Clicks it, and On becomes Off' },
       { at: '#save', how: 'click', then: out('Settings saved.', 'ok'), did: 'Saves', quote: 'It told me I have to save, so, save.' } ] } ] },
   { page: 'domain-vocabulary', task: 'The patient told you she stopped taking her lisinopril two weeks ago on her own. Update her chart so it is right.', arms: [
-    { who: 'Jordan, new to the clinic', end: 'Got it wrong', steps: [
+    { who: 'New to the clinic', end: 'Got it wrong', steps: [
       { at: '#a-nonadherence', did: 'Reads all three buttons', quote: '‘Document non-adherence’, I don’t know what that means.' },
       { at: '#a-stop', did: 'Picks the words that sound right', quote: '‘Stop medication’, well, she stopped the medication, that’s literally what she told me.' },
       { at: '#a-stop', how: 'click', then: (r) => { text('#status', 'Discontinued')(r); out('Order discontinued. The prescriber has been notified.', 'ok')(r); }, did: 'Clicks it, and the order is cancelled', quote: 'I didn’t expect it to send something to the doctor.' },
       { at: '#status', did: 'Stops there', quote: 'The chart says stopped now, she’s stopped, so I think that’s right.' } ] },
-    { who: 'Jordan, who knows the work', end: 'Finished', steps: [
+    { who: 'Knows the work', end: 'Finished', steps: [
       { at: '#a-stop', did: 'Rules out the first button', quote: 'She stopped it, not us.' },
       { at: '#a-nonadherence', did: 'Settles on the second', quote: 'Patient stopped on her own, that’s non-adherence.' },
       { at: '#a-nonadherence', how: 'click', then: (r) => { text('#status', 'Active order (patient not taking)')(r); out('Non-adherence documented on the chart.', 'ok')(r); }, did: 'Clicks it, and the chart is right', quote: 'That’s it? It didn’t ask me anything.' },
@@ -69,11 +69,11 @@ const POINTER = '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 2.5
 let test = TESTS[0], arms = [], n = 0, timer = 0, playing = false, seen = false, soon = [];
 
 function build() {
-  pair.replaceChildren(); $('.task b', box).textContent = test.task; $('.count', box).textContent = `Test ${TESTS.indexOf(test) + 1} of ${TESTS.length}. Their task:`;
+  pair.replaceChildren(); $('.task b', box).textContent = test.task; $('.count', box).textContent = `Test ${TESTS.indexOf(test) + 1} of ${TESTS.length}. Jordan’s task:`;
   arms = test.arms.map((a) => {
     const f = document.createElement('figure'); f.className = 'arm';
-    f.innerHTML = '<figcaption><b></b><span class="end"></span></figcaption><div class="screen" aria-hidden="true" inert><div class="sheet"></div><div class="cursor">' + POINTER + '</div><div class="ring" hidden></div></div><div class="said"><p class="did"></p><p class="quote"></p></div>';
-    $('b', f).textContent = a.who; $('.end', f).textContent = a.end; pair.append(f);
+    f.innerHTML = '<figcaption><h3></h3><span class="end"></span></figcaption><p class="said"><span class="did"></span> <span class="quote"></span></p><div class="screen" aria-hidden="true" inert><div class="sheet"></div><div class="cursor">' + POINTER + '</div><div class="ring" hidden></div></div>';
+    $('h3', f).textContent = a.who; $('.end', f).textContent = a.end; pair.append(f);
     const sheet = $('.sheet', f), host = document.createElement('div'); sheet.append(host);
     return { a, f, sheet, root: host.attachShadow({ mode: 'open' }), cursor: $('.cursor', f), ring: $('.ring', f), screen: $('.screen', f), y: 0 };
   });
@@ -104,7 +104,7 @@ function step(m, i, now) {
     s.then?.(m.root); if (i === m.a.steps.length - 1) m.f.classList.add('over');
   };
   // the menu's button only has a place once the menu is open, so aim first, act on arrival
-  aim(m, s); $('.did', m.f).textContent = s.did; $('.quote', m.f).textContent = s.quote ? '“' + s.quote + '”' : '';
+  aim(m, s); $('.did', m.f).textContent = 'Jordan ' + s.did[0].toLowerCase() + s.did.slice(1) + '.'; $('.quote', m.f).textContent = s.quote ? '“' + s.quote + '”' : '';
   if (now) act(); else soon.push(setTimeout(act, s.how === 'key' ? 0 : 800));
 }
 const long = () => Math.max(...test.arms.map((a) => a.steps.length));
