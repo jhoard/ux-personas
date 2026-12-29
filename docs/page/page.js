@@ -8,7 +8,7 @@ const dots = (n) => (r) => r.querySelectorAll('.row-menu').forEach((b, i) => { b
 
 // each step: at (what it points at), how ('click', 'key' or nothing), then (what the page did), did, quote
 const TESTS = [
-  { name: 'Ease with software', page: 'buried-action', task: 'Deactivate Dana Wells’s account.', arms: [
+  { page: 'buried-action', task: 'Deactivate Dana Wells’s account.', arms: [
     { who: 'Jordan, uneasy with software', end: 'Gave up', steps: [
       { at: 'h1', did: 'Looks the whole page over', quote: 'There’s only ‘Add user’ and I don’t want to add anybody.' },
       { at: 'tbody td', then: dots(0), did: 'Tries her name, and three dots appear', quote: 'What’s that, a smudge? It doesn’t say anything.' },
@@ -19,7 +19,7 @@ const TESTS = [
       { at: 'tbody .row-menu', how: 'click', then: (r) => $('.menu-pop', r).classList.add('open'), did: 'Opens the dots', quote: 'Hidden until you hover, which is annoying, but it’s the standard overflow menu.' },
       { at: '.menu-pop button', did: 'Finds one item in the menu', quote: 'One option, that’s the one. I’m expecting an ‘are you sure’ next.' },
       { at: '.menu-pop button', how: 'click', then: (r) => { $('.menu-pop', r).classList.remove('open'); $('.st', r).textContent = 'Inactive'; $('.st', r).className = 'st status-off'; dots(1)(r); }, did: 'Clicks it, and the account is off', quote: 'Oh. It just did it. No confirm, no message.' } ] } ] },
-  { name: 'Reading', page: 'body-copy-detail', task: 'Find and submit the reference code.', arms: [
+  { page: 'body-copy-detail', task: 'Find and submit the reference code.', arms: [
     { who: 'Jordan, who skims', end: 'Gave up', steps: [
       { at: 'button', how: 'click', then: out('A reference code is required.', 'bad'), did: 'Submits the empty form', quote: 'Maybe if I just hit submit it’ll tell me what it wants.' },
       { at: 'input', did: 'Points at the box, hoping for a tip', quote: 'Yeah, I know it’s required. Which one?' },
@@ -30,7 +30,7 @@ const TESTS = [
       { at: 'input', how: 'click', then: type('input', 'RX-4471'), did: 'Types RX-4471, exactly as written' },
       { at: 'button', how: 'click', then: out('Request submitted. Security will reconcile it this cycle.', 'ok'), did: 'Submits it' },
       { at: '#out', did: 'Looks for a sign that it worked', quote: 'Did it go? Oh, there’s a line underneath.' } ] } ] },
-  { name: 'Patience', page: 'retry-gauntlet', task: 'Submit an access request for the production-west workspace.', arms: [
+  { page: 'retry-gauntlet', task: 'Submit an access request for the production-west workspace.', arms: [
     { who: 'Jordan, with little patience', end: 'Gave up', steps: [
       { at: 'input', how: 'click', then: type('input', 'production-west'), did: 'Types the workspace', quote: 'Okay, one field, one button. This should take ten seconds.' },
       { at: 'button', how: 'click', then: out(FAIL, 'bad'), did: 'Submits, and it fails', quote: 'Oh. Great. Fine, it says try again.' },
@@ -41,7 +41,7 @@ const TESTS = [
       { at: 'button', how: 'click', then: out(FAIL, 'bad'), did: 'Submits, and it fails', quote: 'It says try again, so I’ll try again.' },
       { at: 'button', how: 'click', did: 'Submits again, and it fails again', quote: 'I can’t even tell if it tried that time, the message just sits there.' },
       { at: 'button', how: 'click', then: out('Request submitted. Security will review it shortly.', 'ok'), did: 'Submits a third time, and it works', quote: 'There we go. Third time.' } ] } ] },
-  { name: 'Keyboard or mouse', page: 'keyboard-reach', task: 'Turn off email notifications and save.', arms: [
+  { page: 'keyboard-reach', task: 'Turn off email notifications and save.', arms: [
     { who: 'Jordan, with only a keyboard', end: 'Gave up', steps: [
       { at: '#help-link', how: 'key', did: 'Presses Tab and lands on the link', quote: 'Okay, one setting, one save button. Should take ten seconds. I’ll Tab to the switch.' },
       { at: '#save', how: 'key', did: 'Presses Tab and lands on Save', quote: 'Hang on, it skipped the On thing entirely.' },
@@ -51,7 +51,7 @@ const TESTS = [
       { at: '#email-toggle', did: 'Reads the page and finds the switch', quote: 'Okay, one setting, one switch.' },
       { at: '#email-toggle', how: 'click', then: (r) => { $('#email-toggle', r).classList.add('off'); text('#email-state', 'Off')(r); }, did: 'Clicks it, and On becomes Off' },
       { at: '#save', how: 'click', then: out('Settings saved.', 'ok'), did: 'Saves', quote: 'It told me I have to save, so, save.' } ] } ] },
-  { name: 'Knowing the trade', page: 'domain-vocabulary', task: 'The patient told you she stopped taking her lisinopril two weeks ago on her own. Update her chart so it is right.', arms: [
+  { page: 'domain-vocabulary', task: 'The patient told you she stopped taking her lisinopril two weeks ago on her own. Update her chart so it is right.', arms: [
     { who: 'Jordan, new to the clinic', end: 'Got it wrong', steps: [
       { at: '#a-nonadherence', did: 'Reads all three buttons', quote: '‘Document non-adherence’, I don’t know what that means.' },
       { at: '#a-stop', did: 'Picks the words that sound right', quote: '‘Stop medication’, well, she stopped the medication, that’s literally what she told me.' },
@@ -64,12 +64,12 @@ const TESTS = [
       { at: '#out', did: 'Looks for a place to add the date, and finds none', quote: 'Where do I put the two weeks?' } ] } ] },
 ];
 
-const box = $('#replay'), pair = $('.pair', box), play = $('#play'), choice = $('.choice', box);
+const box = $('#replay'), pair = $('.pair', box), play = $('#play');
 const POINTER = '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 2.5v17l4.6-4.2 2.9 6.4 2.9-1.3-2.9-6.3h6.3z" fill="#14121f" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 let test = TESTS[0], arms = [], n = 0, timer = 0, playing = false, seen = false, soon = [];
 
 function build() {
-  pair.replaceChildren(); $('.task b', box).textContent = test.task;
+  pair.replaceChildren(); $('.task b', box).textContent = test.task; $('.count', box).textContent = `Test ${TESTS.indexOf(test) + 1} of ${TESTS.length}. Their task:`;
   arms = test.arms.map((a) => {
     const f = document.createElement('figure'); f.className = 'arm';
     f.innerHTML = '<figcaption><b></b><span class="end"></span></figcaption><div class="screen" aria-hidden="true" inert><div class="sheet"></div><div class="cursor">' + POINTER + '</div><div class="ring" hidden></div></div><div class="said"><p class="did"></p><p class="quote"></p></div>';
@@ -117,10 +117,7 @@ function go() {
 function finish() { reset(); arms.forEach((m) => m.a.steps.forEach((s, i) => step(m, i, true))); n = long(); playing = false; clearTimeout(timer); say(); }
 function start() { reset(); playing = true; say(); timer = setTimeout(go, 500); }
 
-TESTS.forEach((t, i) => {
-  const l = document.createElement('label'); l.innerHTML = '<input type="radio" name="test"><span></span>'; l.lastChild.textContent = t.name; l.firstChild.checked = i === 0; choice.append(l);
-  l.firstChild.addEventListener('change', () => { clearTimeout(timer); test = t; build(); if (calm.matches) finish(); else start(); });
-});
+$('#next').addEventListener('click', () => { clearTimeout(timer); test = TESTS[(TESTS.indexOf(test) + 1) % TESTS.length]; build(); if (calm.matches) finish(); else start(); });
 play.addEventListener('click', () => { if (playing) { playing = false; clearTimeout(timer); say(); } else if (n >= long()) start(); else { playing = true; say(); go(); } });
 box.hidden = false; build();
 if (calm.matches) finish(); else { say();

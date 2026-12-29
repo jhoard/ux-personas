@@ -34,13 +34,14 @@
   </div>
 
   <div class="replay" id="replay" hidden>
-    <h2 class="hidden">Same persona, same page, one thing changed</h2>
-    <fieldset class="choice"><legend class="hidden">What is different about the two personas</legend></fieldset>
-    <div class="bar">
-      <p class="task">The task: <b></b></p>
-      <button type="button" class="btn" id="play">Pause</button>
+    <h2>Same persona, same page, one thing changed</h2>
+    <div class="player">
+      <div class="bar">
+        <div class="task" aria-live="polite" aria-atomic="true"><p class="count"></p><p><b></b></p></div>
+        <div class="controls"><button type="button" class="btn quiet" id="play">Pause</button><button type="button" class="btn" id="next">Next test</button></div>
+      </div>
+      <div class="pair"></div>
     </div>
-    <div class="pair"></div>
     <p class="note">Two recorded sessions, replayed on the page they were tested on. Jordan is an invented persona, run twice with one trait changed. The words are from its transcripts, shortened.</p>
   </div>
 
@@ -88,7 +89,7 @@
     <div class="two">
       <div><h3>Where it’s strong</h3><p>Finding a path that is missing or hidden for a certain kind of person, comparing one version of a design with the next, and trying out a study before you spend time with real participants.</p></div>
       <div><h3>Where it’s weak</h3><p>What people notice, and even more what they think, want or would pay for. It doesn’t replace research with real people. Every report says so, and that line can’t be removed.</p></div>
-      <div><h3>How the personas are tested</h3><p>The pairs above are the test. Two copies of one persona differ in a single trait, and that trait should decide the outcome. A different AI model then judges whether each stayed in character.</p></div>
+      <div><h3>How the personas are tested</h3><p>The paired sessions at the top of this page are the test. Two copies of one persona differ in a single trait, and that trait should decide the outcome. A different AI model then judges whether each stayed in character.</p></div>
       <div><h3>What the last test showed</h3><p>All 16 sessions went the way they should. That was one run each, so it’s a good first result and not a success rate. <a href="https://github.com/jhoard/ux-personas/blob/main/docs/verify-run-2026-12-11.md">Read the setup and its limits</a></p></div>
     </div>
   </section>
